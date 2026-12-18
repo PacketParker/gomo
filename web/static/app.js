@@ -74,7 +74,7 @@ function showCycle(cycle) {
   $("cycle-stage").textContent = started ? cycle.stage : "";
   $("cycle-detail").textContent = started
     ? `Started ${shortDate(cycle.started)}${cycle.next ? ` · Next: ${cycle.next.toLowerCase()}` : ""}`
-    : "Start a cycle to get thinning, root, harvest and plant-food reminders.";
+    : "Start a cycle to get thinning, root, harvest, plant-food and tank-cleaning reminders.";
   if (started && document.activeElement !== $("cycle-started")) $("cycle-started").value = cycle.started;
   $("reminders").replaceChildren(...cycle.due.map(({ key, label }) => {
     const form = Object.assign(document.createElement("form"), { method: "post", action: "/cycle" });
